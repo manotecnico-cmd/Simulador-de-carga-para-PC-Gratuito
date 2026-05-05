@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+
+<p style="color:blue; font-weight:bold;">
+Versão gratuita simplificada.
+</p>
+
+<p style="margin-top:10px;">
+ 
+</p>
+
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Dimensionador Infinita - Versão Gratuita</title>
+
+<style>
+body {
+  font-family: Arial;
+  margin: 20px;
+}
+
+h2 {
+  margin-bottom: 2px;
+}
+
+h3 {
+  margin: 0;
+  font-weight: normal;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+td, th {
+  border: 1px solid #ccc;
+  padding: 5px;
+  text-align: center;
+}
+
+button {
+  margin-top: 10px;
+  padding: 10px;
+  cursor: pointer;
+}
+
+.alerta {
+  margin-top: 20px;
+  color: red;
+  font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+<img src="logo.png" style="max-width:80px;">
+<h2>Infinita Geradores</h2>
+<h3>Assessoria - Manutenção - Locação - Vendas</h3>
+<p>Dimensionador para determinação de potência (Versão Gratuita)</p>
+
+<table id="tabela">
+<thead>
+<tr>
+<th>Equipamento</th>
+<th>kW</th>
+<th>FP</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+<td><input placeholder="Ex: Motor, Som"></td>
+<td><input type="number" value="0"></td>
+<td><input type="number" value="0.8"></td>
+</tr>
+</tbody>
+</table>
+
+<button onclick="addLinha()">Adicionar carga</button>
+<button onclick="calcular()">Calcular</button>
+
+<h3 id="resultado"></h3>
+<p>
+Resultado simplificado.<br>
+
+</p>
+
+
+<div>
+Versão gratuita limitada a 5 cargas.<br>
+
+</div>
+
+
+</a>
+
+<div style="margin-top:20px; background:#f4f4f4; padding:10px;">
+
+<b>Quer o dimensionamento correto e seguro?</b><br><br>
+
+A versão completa considera:
+✔ picos reais de motores  
+✔ simultaneidade real de carga  
+✔ margem técnica correta  
+✔ relatório em PDF profissional<br><br>
+
+<a href="https://wa.me/5541996080406?text=Quero%20a%20versão%20completa">
+<button>Solicitar versão completa</button>
+</a>
+
+</div>
+
+<script>
+
+function addLinha(){
+
+  let tabela = document.querySelector("#tabela tbody");
+
+  // LIMITE DE LINHAS
+  if(tabela.rows.length >= 5){
+    alert("Versão gratuita limitada a 5 cargas.");
+    return;
+  }
+
+  let nova = tabela.rows[0].cloneNode(true);
+
+  nova.cells[0].children[0].value = "";
+  nova.cells[1].children[0].value = 0;
+  nova.cells[2].children[0].value = 0.8;
+
+  tabela.appendChild(nova);
+}
+
+function calcular(){
+
+  let rows = document.querySelectorAll("#tabela tbody tr");
+
+  // LIMITAÇÃO
+  if(rows.length > 5){
+    alert("Versão gratuita limitada a 5 cargas.");
+    return;
+  }
+
+  let somaKw = 0;
+  let somaFP = 0;
+
+  rows.forEach(r => {
+    let kw = parseFloat(r.cells[1].children[0].value) || 0;
+    let fp = parseFloat(r.cells[2].children[0].value) || 0.8;
+
+    somaKw += kw;
+    somaFP += kw * fp;
+  });
+
+  let fpMedio = somaKw ? somaFP / somaKw : 0.8;
+  let kva = somaKw / fpMedio;
+
+  document.getElementById("resultado").innerHTML =
+    "kW total: " + somaKw.toFixed(1) +
+    " | kVA estimado: " + kva.toFixed(1);
+
+}
+
+</script>
+
+</body>
+</html>
